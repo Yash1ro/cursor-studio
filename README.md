@@ -64,3 +64,7 @@ powershell -ExecutionPolicy Bypass -File tools\package.ps1  # 打包发布用的
 
 - 已应用的方案文件：`%LOCALAPPDATA%\CursorSchemes\<方案名>\`
 - 设置备份：`%LOCALAPPDATA%\CursorSchemes\backup_*.reg`（双击即可还原）
+
+## 许可证
+
+本项目以 [MIT 许可证](LICENSE) 发布。指针素材不包含在本仓库中，其版权归原作者所有。
