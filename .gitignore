@@ -1,0 +1,19 @@
+# 第三方指针素材（版权归原作者，不随仓库分发）
+PaperPlane_Cursors/
+
+# .NET 编译与发布输出
+bin/
+obj/
+CursorStudio/dist/
+CursorStudio/publish/
+CursorStudio/publish-*/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# 系统文件
+Thumbs.db
+desktop.ini

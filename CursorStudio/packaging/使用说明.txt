@@ -1,0 +1,32 @@
+Cursor Studio —— 鼠标指针方案管理
+==================================
+
+适用系统：Windows 10 / 11（64 位）。已自带运行环境，无需安装 .NET，也无需管理员权限。
+
+一、免安装直接使用
+    打开 app 文件夹，双击 CursorStudio.exe 即可。
+    （app 文件夹里的文件需要放在一起，不要只拷贝 exe。）
+
+二、安装到电脑
+    双击 Install.bat。会安装到：
+        %LOCALAPPDATA%\Programs\CursorStudio
+    并创建开始菜单和桌面快捷方式。
+    重新运行 Install.bat 即可覆盖升级。
+
+三、卸载
+    任选一种：
+    - 设置 > 应用 > 已安装的应用 > Cursor Studio > 卸载
+    - 开始菜单 > Cursor Studio > 卸载 Cursor Studio
+    卸载不会改动当前正在使用的鼠标指针，方案库和备份保留在
+        %LOCALAPPDATA%\CursorSchemes
+    不需要时可手动删除。如需恢复系统默认指针，请在卸载前点击程序里的"恢复 Windows 默认"。
+
+四、命令行工具（可选）
+    SetCursor.bat 是不带界面的一键切换脚本：
+        SetCursor.bat "指针文件夹"          应用该文件夹中的指针方案
+        SetCursor.bat "指针文件夹" /dry     只预览识别结果
+        SetCursor.bat /reset               恢复 Windows 默认
+        SetCursor.bat /?                   查看全部参数
+
+首次运行如出现"Windows 已保护你的电脑"，点击"更多信息" > "仍要运行"。
+这是因为程序没有数字签名，并非安全问题。

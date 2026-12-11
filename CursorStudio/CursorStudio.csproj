@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CursorStudio</RootNamespace>
+    <AssemblyName>CursorStudio</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Product>Cursor Studio</Product>
+    <Description>鼠标指针方案管理</Description>
+    <Version>0.2.0</Version>
+    <!-- 只保留中文和英文的框架资源，减小发布体积 -->
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <!-- 发布/打包输出目录不参与编译扫描 -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);dist\**;publish\**;publish-*\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!-- WPF 项目默认不引入 System.IO（避免与 Shapes.Path 冲突），这里手动加上 -->
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <!-- 窗口标题栏/任务栏图标（由 tools\make-icon.ps1 生成） -->
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+  <!-- dotnet publish 默认打包成单个 exe；加 -p:PublishSingleFile=false 则输出多文件（tools\package.ps1 用这种方式） -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <PublishSingleFile Condition="'$(PublishSingleFile)' == ''">true</PublishSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile Condition="'$(SelfContained)' == 'true'">true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+</Project>
